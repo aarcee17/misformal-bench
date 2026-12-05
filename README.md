@@ -115,25 +115,77 @@ already been cleaned by hand.
 
 ### Bugs found so far
 
-Four misformalizations in miniF2F-lean4 (commit `5746b7d`), each with a Lean
-proof that the statement is false or vacuous. The evidence is in
-[`cases/evidence/`](cases/evidence/minif2f_nat_fraction_exponents.lean). All
-four come from a literal fraction used as an exponent: `x ^ (1 / k)`
-elaborates in ℕ, so `1 / k = 0` and the power is 1.
+**16 misformalized miniF2F problems, checked across six copies of the
+benchmark.** Every entry has a Lean proof in [`cases/evidence/`](cases/evidence/)
+and a case file in `cases/`. The copy matters: a fix made in one fork has
+usually not reached the others, and most provers are evaluated on the
+DeepSeek copy.
 
-| problem | as written | miniF2F-lean4 | miniF2F-v2 (v2s and v2c) |
-|---|---|---|---|
-| `mathd_algebra_208` | false | fix: [PR #34](https://github.com/yangky11/miniF2F-lean4/pull/34) | already fixed |
-| `mathd_algebra_275` | vacuous | fix: PR #34 | **still vacuous**, fix proposed |
-| `amc12a_2020_p13` | false | fix: PR #34 | **still false**, fix proposed |
-| `mathd_algebra_282` | false | fix: PR #34 | **still false**, fix proposed |
+✗ = the defect is in that copy. – = it is not.
 
-The Lean vacuity check found `mathd_algebra_275`. The static lint written
-from it, `nat_fraction_exponent`, then found the other three. Prior
-reports: `mathd_algebra_208` and `amc12a_2020_p13` appear in a list of 23
-defects that Millennium Research posted on the Hugging Face copy
-`cat-searcher/minif2f-lean4`. We found no earlier report of 275 or
-282, or of any of them surviving into miniF2F-v2.
+| problem | defect | root (yangky11) | DeepSeek / Goedel | InternLM | miniF2F-v2 | DeepMind |
+|---|---|:-:|:-:|:-:|:-:|:-:|
+| `mathd_algebra_275` | vacuous: `11 ^ (1 / 4)`, the exponent is 0 | ✗ | ✗ | ✗ | ✗ | – |
+| `mathd_algebra_282` | false: `8 ^ (1 / 3)`, the exponent is 0 | ✗ | ✗ | ✗ | ✗ | – |
+| `amc12a_2020_p13` | false: every `1 / k` exponent is 0 | ✗ | ✗ | ✗ | ✗ | – |
+| `mathd_algebra_208` | false: `1000000 ^ (1 / 3)` | ✗ | – | – | – | – |
+| `aime_1984_p5` | false: `a = -64, b = 8` satisfies the hypotheses | ✗ | ✗ | ✗ | – | – |
+| `aime_1988_p3` | false: `x = 1` satisfies the hypotheses | ✗ | ✗ | ✗ | – | – |
+| `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778` | false: a negative `r` satisfies the hypothesis | ✗ | ✗ | ✗ | – | – |
+| `mathd_algebra_314` | says `0 = 0`: `1 / 4` is 0 in ℕ | ✗ | ✗ | ✗ | – | – |
+| `mathd_algebra_437` | vacuous: the inequalities are reversed | ✗ | ✗ | ✗ | ✗ (false instead: `n = -1`) | – |
+| `mathd_algebra_247` | false: a shadowed binder `(n)` | – | ✗ | ✗ | – | – |
+| `induction_sum_odd` | false at `n = 0`: the `+ 1` is outside the sum | – | ✗ | ✗ | – | – |
+| `mathd_numbertheory_35` | vacuous: "every `n` divides 14" | – | ✗ | ✗ | – | – |
+| `numbertheory_notequiv2i2jasqbsqdiv8` | false at `a = b = 0` | – | – | – | ✗ | – |
+| `imo_1959_p1` | false: ℕ division, `Irreducible 1` | – | – | – | ✗ | – |
+| `mathd_numbertheory_780` | false: `x` is not bound | – | – | – | ✗ | – |
+| `mathd_algebra_393` | false: `f⁻¹` is the reciprocal | – | – | – | ✗ | – |
+
+Copies: yangky11/miniF2F-lean4 `5746b7d`, deepseek-ai/DeepSeek-Prover-V1.5
+`2c4ba91` (its `minif2f.jsonl` is identical in Goedel-Prover),
+InternLM/InternLM-Math `eaead17`, roozbeh-mohit/miniF2F_v2 `905eca8` (v2s
+and v2c), google-deepmind/miniF2F `f0a20e1`. The same table is in
+[`audits/minif2f_forks.json`](audits/minif2f_forks.json).
+
+**What is new here, and what is not.**
+
+- The last four rows, and the false `mathd_algebra_437`, were introduced by
+  miniF2F-v2's own rewrites. We found no earlier report of them.
+- DeepMind's fork already fixes the first twelve rows, and miniF2F-v2 fixes
+  several of them. Those fixes had not been sent to the root repository and
+  never reached the DeepSeek, Goedel or InternLM copies. Our fork diff found
+  them there, and we give Lean proofs and upstream pull requests.
+- Millennium Research reported `mathd_algebra_208` and `amc12a_2020_p13`
+  earlier, on the Hugging Face copy `cat-searcher/minif2f-lean4`.
+- An earlier version of this README said we had found no earlier report of
+  `mathd_algebra_275` and `mathd_algebra_282`. That was wrong: DeepMind's
+  fork had already fixed both.
+
+**Upstream.** Root repository: [PR #34](https://github.com/yangky11/miniF2F-lean4/pull/34)
+for the four exponent bugs, and a second pull request for the next five.
+miniF2F-v2: [PR #4](https://github.com/roozbeh-mohit/miniF2F_v2/pull/4) for
+all eight.
+
+**How they were found.**
+
+1. *Fork diff.* 279 of the 488 problems are written differently in the
+   DeepSeek copy and in DeepMind's fork. Lean shows that 184 of those are the
+   same statement (`Iff.rfl`), 1 is equivalent, in 13 DeepMind's version
+   follows from the DeepSeek one but not the other way round, in 2 the
+   reverse holds, 74 are different, and 5 did not elaborate. The 13 are
+   where a fork repaired a false statement by adding a hypothesis.
+2. *Truncation scan* of the elaborated statements: all 488 miniF2F-v2
+   statements in under a minute. It flagged five: four real bugs, and
+   `mathd_algebra_170` (`5 + 6 / 10` in ℤ), where the truncation happens not
+   to change the meaning. DeepMind's fork has the same statement.
+3. *Automation* (`plausible`, `simp`, `norm_num`, `aesop`) on the 297
+   statements v2 changed. It refuted or found counterexamples for the five
+   v2-introduced bugs.
+
+Not proved, so not in the table: `amc12a_2021_p25` in the DeepSeek copy
+lacks `0 < N`, which makes it false at `N = 0` if `d(n) / n^(1/3)` is
+bounded. It is, but we have not formalized that bound.
 
 ### Lean-backed checks (experimental)
 
@@ -166,6 +218,34 @@ v4.37.0-rc2 with current Mathlib):
 | did not elaborate on current Mathlib | 2 | at least 19 (version drift, not bugs) |
 | timed out (120 s) | 2 | 2 |
 
+### Batch audits and fork diffs (`faithcheck audit`)
+
+```bash
+# scan + checks on every statement of a benchmark file (.jsonl or .lean), 8 per Lean file
+faithcheck audit minif2f.jsonl --project path/to/lake-project > results.jsonl
+
+# compare two copies of the same benchmark, matched by theorem name
+faithcheck audit deepseek/minif2f.jsonl --against deepmind/Valid.lean --shim answer --shim nthRoot --project .
+
+# only write the Lean batch files (to run in CI or anywhere else)
+faithcheck audit minif2f.jsonl --emit-lean batches/
+```
+
+Each statement gets three kinds of evidence:
+
+- **scan**: a Lean metaprogram walks the elaborated statement and reports
+  arithmetic that silently truncates: a literal ℕ/ℤ division that is not
+  exact, a literal ℕ subtraction below zero, a ℕ/ℤ division used as an
+  exponent, and a division that is cast afterwards. It is deterministic and
+  needs no proof search.
+- **checks**: trivial, vacuous, refuted, counterexample, as below.
+- **diff** (with `--against`): `Iff.rfl`, `A → B` and `B → A` between the
+  two copies. The result is one of `same`, `equivalent`, `a_stronger`,
+  `b_stronger`, `different`.
+
+Many statements share one `import Mathlib`, so a full miniF2F scan is about
+a dozen Lean files.
+
 ### GitHub Action
 
 ```yaml
@@ -177,7 +257,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aarcee17/misformal-bench@v0.1.1
+      - uses: aarcee17/misformal-bench@v0.2.0
         with:
           paths: MyProblems/
 ```
@@ -209,8 +289,11 @@ What this repository adds:
 2. **A checker you can run anywhere.** The static lints need only Python, so they run in CI
    on any Lean repository through the GitHub Action. The Lean-backed checks are optional.
 3. **Fixes sent upstream.** Every finding comes with a Lean proof and a pull request to the
-   affected benchmark. That includes bugs that survived into miniF2F-v2, which was
-   presented as fully verified.
+   affected benchmark.
+4. **Fork diffs.** `faithcheck audit --against` compares two copies of a benchmark in Lean and
+   shows where one fork fixed a statement that another still carries. That is how most of the
+   miniF2F findings above were located, including five false statements introduced by
+   miniF2F-v2, which was presented as fully verified.
 
 ## Contributing a misformalization
 

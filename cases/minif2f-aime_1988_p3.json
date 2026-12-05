@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/yangky11/miniF2F-lean4/blob/5746b7d6c47855ce1294bed87329618ff7f1bc31/MiniF2F/Valid/aime_1988_p3.lean",
+  "license": "MIT",
+  "english": "Find $(\\log_2 x)^2$ if $\\log_2 (\\log_8 x) = \\log_8 (\\log_2 x)$. Show that it is 027.",
+  "stmt_wrong": "(x : ℝ) (h₀ : 0 < x) (h₁ : Real.logb 2 (Real.logb 8 x) = Real.logb 8 (Real.logb 2 x)) : Real.logb 2 x ^ 2 = 27",
+  "stmt_fixed": "(x : ℝ) (h₀ : 1 < x) (h₁ : Real.logb 2 (Real.logb 8 x) = Real.logb 8 (Real.logb 2 x)) : Real.logb 2 x ^ 2 = 27",
+  "error_class": "too_strong",
+  "why": "At x = 1 both sides of h₁ are logb of 0, which Lean defines as 0, so the hypotheses hold while (logb 2 1)^2 = 0, not 27. The statement is false.",
+  "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P2). Also in the DeepSeek, Goedel and InternLM copies; fixed in miniF2F-v2 and google-deepmind/miniF2F.",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

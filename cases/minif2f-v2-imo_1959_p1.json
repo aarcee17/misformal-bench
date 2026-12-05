@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/roozbeh-mohit/miniF2F_v2/blob/905eca84f37cf38a49ec54f0f03e7bf99b510168/datasets/miniF2F_v2c.jsonl",
+  "license": "Apache-2.0",
+  "english": "Prove that the fraction $\\frac{21n+4}{14n+3}$ is irreducible for every natural number $n$.",
+  "stmt_wrong": ": ∀ n : ℕ, Irreducible ((21 * n + 4) / (14 * n + 3))",
+  "stmt_fixed": "(n : ℕ) : Nat.gcd (21 * n + 4) (14 * n + 3) = 1",
+  "error_class": "type_or_coercion",
+  "why": "`(21 * n + 4) / (14 * n + 3)` is ℕ division, which is 1 for every n, and `Irreducible 1` is false. The statement is false for every n.",
+  "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_2_fixes_and_v2.lean; plausible finds n := 0. The corrected statement is proved in the same file.",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

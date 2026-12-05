@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/roozbeh-mohit/miniF2F_v2/blob/905eca84f37cf38a49ec54f0f03e7bf99b510168/datasets/miniF2F_v2c.jsonl",
+  "license": "Apache-2.0",
+  "english": "Find the integer that lies between $\\sqrt[3]{-45}$ and $\\sqrt[3]{-101}$. Show that it is -4.",
+  "stmt_wrong": "(n : ℤ) (h₀ : -(45 ^ (1/3)) ≤ n) (h₁ : n ≤ -(101 ^ (1/3))) : n = -4",
+  "stmt_fixed": "(x y : ℝ) (n : ℤ) (h₀ : x ^ 3 = -45) (h₁ : y ^ 3 = -101) (h₂ : ↑n < x) (h₃ : y < ↑n) : n = -4",
+  "error_class": "too_strong",
+  "why": "v2 rewrote the statement with 45 ^ (1/3) and 101 ^ (1/3). Both exponents are 0 in ℕ, so the hypotheses say -1 ≤ n ≤ -1, and n = -1 contradicts n = -4. The statement is false.",
+  "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P4); also refuted by faithcheck's automation and by plausible (n := -1).",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

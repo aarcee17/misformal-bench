@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/yangky11/miniF2F-lean4/blob/5746b7d6c47855ce1294bed87329618ff7f1bc31/MiniF2F/Valid/aime_1984_p5.lean",
+  "license": "MIT",
+  "english": "Determine the value of $ab$ if $\\log_8a+\\log_4b^2=5$ and $\\log_8b+\\log_4a^2=7$. Show that it is 512.",
+  "stmt_wrong": "(a b : ℝ) (h₀ : Real.logb 8 a + Real.logb 4 (b ^ 2) = 5) (h₁ : Real.logb 8 b + Real.logb 4 (a ^ 2) = 7) : a * b = 512",
+  "stmt_fixed": "(a b : ℝ) (hab : 0 < a ∧ 0 < b) (h₀ : Real.logb 8 a + Real.logb 4 (b ^ 2) = 5) (h₁ : Real.logb 8 b + Real.logb 4 (a ^ 2) = 7) : a * b = 512",
+  "error_class": "too_strong",
+  "why": "Nothing says a and b are positive, and Real.logb only sees |a|. With a = -64, b = 8 both hypotheses hold and a * b = -512, so the statement is false.",
+  "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P1). Also present in the DeepSeek-Prover-V1.5, Goedel-Prover and InternLM copies; fixed in miniF2F-v2 and google-deepmind/miniF2F.",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

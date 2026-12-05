@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/yangky11/miniF2F-lean4/blob/5746b7d6c47855ce1294bed87329618ff7f1bc31/MiniF2F/Test/mathd_algebra_314.lean",
+  "license": "MIT",
+  "english": "If $n = 11$, then what is $\\left(\\frac{1}{4}\\right)^{n+1} \\cdot 2^{2n}$? Show that it is \\frac{1}{4}.",
+  "stmt_wrong": "(n : ℕ) (h₀ : n = 11) : (1 / 4)^(n + 1) * 2^(2 * n) = 1 / 4",
+  "stmt_fixed": "(n : ℕ) (h₀ : n = 11) : (1 / 4 : ℝ)^(n + 1) * 2^(2 * n) = 1 / 4",
+  "error_class": "type_or_coercion",
+  "why": "Everything elaborates in ℕ, where 1 / 4 = 0. The statement reads 0 = 0: it is true, but says nothing about the English problem.",
+  "evidence": "faithcheck scan: `1 / 4 is 0 here`; proved by norm_num in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P5); the corrected statement is proved in cases/evidence/minif2f_fork_audit_2_fixes_and_v2.lean. Also in the DeepSeek, Goedel and InternLM copies; fixed in miniF2F-v2 and google-deepmind/miniF2F.",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

@@ -86,3 +86,36 @@ def test_interpret_results_and_source_errors():
     # an error before the first check means the statement did not elaborate
     out = interpret(idx, [(3, 1, "Unknown constant `MvPolynomial.coeff`")])
     assert [r["lint"] for r in out] == ["lean_source_error"]
+
+
+def test_audit_build_and_interpret():
+    from faithcheck import audit as A
+    a = A.Item("t", "theorem t (x : ℝ) (h : x ^ (1 / 3) = 2) : x = 8 := by sorry", "open Real")
+    b = A.Item("t", "theorem t (x : ℝ) (h : x ^ ((1 : ℝ) / 3) = 2) : x = answer(8) := by sorry")
+    items = A.pair_up({"t": a}, {"t": b})
+    assert len(items) == 1 and items[0].other is b
+    text, index = A.build(items, ("vacuous", "counterexample"))
+    assert text.startswith("import Mathlib") and "#fc_scan FCA0.t" in text
+    assert "type_of% @FCA0.t ↔ type_of% @FCB0.t" in text
+    segs = [s for _, s, _ in index]
+    assert segs == ["srcA", "srcB", "scan", "rfl", "a_imp_b", "b_imp_a", "vacuous", "counterexample"]
+    line = {s: l for _, s, l in index}
+    diags = [(line["scan"], 3, "FC|FCA0.t|trunc_div|1 / 3 is 0 here"),
+             (line["rfl"] + 1, 1, "type mismatch"), (line["b_imp_a"] + 2, 1, "aesop failed"),
+             (line["vacuous"] + 3, 1, "linarith failed"), (line["counterexample"] + 2, 1, "Found a counter-example!")]
+    (r,) = A.interpret(items, index, diags, ("vacuous", "counterexample"))
+    assert r["scan"] == [["trunc_div", "1 / 3 is 0 here"]]
+    assert r["fired"] == ["a_imp_b", "counterexample"]
+    assert A.classify_pair(r["fired"]) == "a_stronger"
+    # a statement that did not elaborate fires nothing
+    (r2,) = A.interpret(items, index, [(line["scan"], 3, "FC|FCA0.t|missing|")], ("vacuous",))
+    assert r2["fired"] == []
+
+
+def test_audit_same_text_is_skipped_and_signature_cut():
+    from faithcheck import audit as A
+    s = "theorem t (f : ℕ → ℕ := fun x => x) : f 1 = 1 := by\n  sorry"
+    assert A.signature(s) == "theorem t (f : ℕ → ℕ := fun x => x) : f 1 = 1"
+    x = A.Item("t", "theorem t : (2 : ℕ) = answer(2) := by sorry")
+    y = A.Item("t", "theorem t :\n  (2 : ℕ) = (2) := by sorry")
+    assert A.pair_up({"t": x}, {"t": y}) == []

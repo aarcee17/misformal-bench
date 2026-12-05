@@ -4,6 +4,8 @@
   faithcheck lean --project DIR --module M FILE
                                       Lean-backed checks (experimental)
   faithcheck bench BENCH.jsonl        score the static lints on misformal-bench
+  faithcheck audit FILE [--against FILE2] --project DIR
+                                      batched Lean audit: truncation scan, checks, fork diff
 """
 from __future__ import annotations
 
@@ -111,6 +113,45 @@ def cmd_bench(a) -> int:
     return 0
 
 
+def _load_items(path: str, a):
+    from .audit import load_jsonl, load_lean
+    if path.endswith(".lean"):
+        return load_lean(path)
+    return load_jsonl(path, a.name_key, a.stmt_key, a.header_key)
+
+
+def cmd_audit(a) -> int:
+    """Scan + checks on every statement of FILE, in batches; with --against, also a fork diff."""
+    from . import audit as A
+    items = _load_items(a.file, a)
+    if a.against:
+        todo = A.pair_up(items, _load_items(a.against, a), only_different=not a.all_pairs)
+    else:
+        todo = list(items.values())
+    checks = tuple(c for c in a.checks.split(",") if c)
+    shims = tuple(a.shim or ["answer"])
+    if a.emit_lean:
+        out = Path(a.emit_lean)
+        out.mkdir(parents=True, exist_ok=True)
+        for n, i in enumerate(range(0, len(todo), a.batch)):
+            text, _ = A.build(todo[i:i + a.batch], checks, shims)
+            (out / f"Batch{n:04d}.lean").write_text(text, encoding="utf-8")
+        print(f"wrote {n + 1 if todo else 0} batch file(s) for {len(todo)} statement(s) to {out}", file=sys.stderr)
+        return 0
+    results = A.audit(Path(a.project), todo, checks, a.batch, a.jobs, shims)
+    n_flag = 0
+    for it, r in zip(todo, results):
+        if it.other:
+            r["relation"] = A.classify_pair(r["fired"])
+        hard = [c for c in r["fired"] if c in ("vacuous", "refuted", "counterexample")]
+        hard += [k for k, _ in r["scan"] if A.SCAN_KINDS.get(k, ("",))[0] == "warning"]
+        r["flagged"] = bool(hard)
+        n_flag += bool(hard)
+        print(json.dumps(r, ensure_ascii=False))
+    print(f"faithcheck {__version__}: {n_flag} of {len(results)} statement(s) flagged", file=sys.stderr)
+    return 1 if (a.strict and n_flag) else 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="faithcheck", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -134,6 +175,21 @@ def main(argv=None) -> int:
     b.add_argument("--core", action="store_true", help="core rows only")
     b.add_argument("--no-english", action="store_true")
     b.set_defaults(fn=cmd_bench)
+    au = sub.add_parser("audit", help="batched Lean audit of a benchmark file; --against gives a fork diff")
+    au.add_argument("file", help=".jsonl (one statement per row) or .lean (many theorems)")
+    au.add_argument("--against", help="second formalization of the same problems, matched by name")
+    au.add_argument("--all-pairs", action="store_true", help="with --against: also run pairs whose text is identical")
+    au.add_argument("--project", default=".", help="Lake project with Mathlib")
+    au.add_argument("--name-key", default="name")
+    au.add_argument("--stmt-key", default="formal_statement")
+    au.add_argument("--header-key", default="header")
+    au.add_argument("--checks", default="trivial,vacuous,refuted,counterexample", help="comma-separated; empty for scan only")
+    au.add_argument("--shim", action="append", choices=["answer", "nthRoot"], help="extra definitions (default: answer)")
+    au.add_argument("--batch", type=int, default=8)
+    au.add_argument("--jobs", type=int, default=2)
+    au.add_argument("--emit-lean", metavar="DIR", help="only write the batch files, do not run Lean")
+    au.add_argument("--strict", action="store_true")
+    au.set_defaults(fn=cmd_audit)
     a = p.parse_args(argv)
     return a.fn(a)
 

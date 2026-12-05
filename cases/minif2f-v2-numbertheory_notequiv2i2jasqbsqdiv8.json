@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/roozbeh-mohit/miniF2F_v2/blob/905eca84f37cf38a49ec54f0f03e7bf99b510168/datasets/miniF2F_v2c.jsonl",
+  "license": "Apache-2.0",
+  "english": "Let $a$ and $b$ be two integer numbers. Show that the following statement is false: $a$ and $b$ are both even iff $8 \\mid a^2 + b^2$.",
+  "stmt_wrong": "(a b : ℤ): ¬ (Even a ∧ Even b) ↔ 8 ∣ a ^ 2 + b ^ 2",
+  "stmt_fixed": ": ¬ ∀ a b : ℤ, (Even a ∧ Even b) ↔ 8 ∣ a ^ 2 + b ^ 2",
+  "error_class": "quantifier",
+  "why": "v2 moved a and b out as universally quantified variables and negated only the left side. The result says `not both even ↔ 8 ∣ a² + b²` for all a, b, which fails at a = b = 0.",
+  "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_2_fixes_and_v2.lean; plausible finds a := 0, b := 0. The corrected statement is proved in the same file.",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

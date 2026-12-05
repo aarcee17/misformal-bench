@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/yangky11/miniF2F-lean4/blob/5746b7d6c47855ce1294bed87329618ff7f1bc31/MiniF2F/Valid/mathd_algebra_437.lean",
+  "license": "MIT",
+  "english": "Find the integer that lies between $\\sqrt[3]{-45}$ and $\\sqrt[3]{-101}$. Show that it is -4.",
+  "stmt_wrong": "(x y : ℝ) (n : ℤ) (h₀ : x ^ 3 = -45) (h₁ : y ^ 3 = -101) (h₂ : x < n) (h₃ : ↑n < y) : n = -4",
+  "stmt_fixed": "(x y : ℝ) (n : ℤ) (h₀ : x ^ 3 = -45) (h₁ : y ^ 3 = -101) (h₂ : ↑n < x) (h₃ : y < ↑n) : n = -4",
+  "error_class": "too_weak",
+  "why": "The inequalities are the wrong way round: x < n < y is impossible when x^3 = -45 and y^3 = -101, so the hypotheses are contradictory and the statement is vacuous.",
+  "evidence": "Lean proof of False from the hypotheses in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P3); the corrected statement is proved in cases/evidence/minif2f_fork_audit_2_fixes_and_v2.lean. Also in the DeepSeek, Goedel and InternLM copies; fixed in google-deepmind/miniF2F.",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

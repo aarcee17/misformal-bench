@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/deepseek-ai/DeepSeek-Prover-V1.5/blob/2c4ba9119eef74d0d611f494261b2c5bae98c69a/datasets/minif2f.jsonl",
+  "license": "MIT",
+  "english": "What is the sum of the four positive factors of the positive integer value of $\\sqrt{196}$? Show that it is 24.",
+  "stmt_wrong": "(S : Finset ℕ) (h₀ : ∀ n : ℕ, n ∣ Nat.sqrt 196) : (∑ k in S, k) = 24",
+  "stmt_fixed": "(S : Finset ℕ) (h₀ : ∀ n : ℕ, n ∈ S ↔ n ∣ Nat.sqrt 196) : (∑ k ∈ S, k) = 24",
+  "error_class": "too_weak",
+  "why": "h₀ says every natural number divides √196 = 14, which is false, so the statement is vacuous. The root repository fixed this; the DeepSeek, Goedel and InternLM copies did not.",
+  "evidence": "Lean proof of False from the hypothesis in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P9).",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

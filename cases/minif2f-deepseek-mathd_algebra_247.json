@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/deepseek-ai/DeepSeek-Prover-V1.5/blob/2c4ba9119eef74d0d611f494261b2c5bae98c69a/datasets/minif2f.jsonl",
+  "license": "MIT",
+  "english": "Let $t=2s-s^2$ and $s=n^2 - 2^n+1$. What is the value of $t$ when $n=3$? Show that it is 0.",
+  "stmt_wrong": "(t s : ℝ) (n : ℤ) (h₀ : t = 2 * s - s ^ 2) (h₁ : s = n ^ 2 - 2 ^ n + 1) (n) (_ : n = 3) : t = 0",
+  "stmt_fixed": "(t s : ℝ) (n : ℤ) (h₀ : t = 2 * s - s ^ 2) (h₁ : s = n ^ 2 - 2 ^ n + 1) (_ : n = 3) : t = 0",
+  "error_class": "quantifier",
+  "why": "The second binder `(n)` shadows the integer n used in h₁, so `n = 3` constrains a different variable. With n = 2, s = 1, t = 1 the hypotheses hold and t ≠ 0. The root repository fixed this; the DeepSeek, Goedel and InternLM copies did not.",
+  "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P7).",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

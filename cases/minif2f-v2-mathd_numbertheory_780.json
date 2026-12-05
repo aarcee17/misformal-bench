@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/roozbeh-mohit/miniF2F_v2/blob/905eca84f37cf38a49ec54f0f03e7bf99b510168/datasets/miniF2F_v2c.jsonl",
+  "license": "Apache-2.0",
+  "english": "Suppose $m$ is a two-digit positive integer such that $6^{-1}\\pmod m$ exists and $6^{-1}\\equiv 6^2\\pmod m$. What is $m$? Show that it is 43.",
+  "stmt_wrong": "(m : ℕ) (h₀ : 10 ≤ m ∧ m ≤ 99) (h₂ : ∃ (x:ZMod m), (x = 6⁻¹)) (h₃: x ≡ (6)^2 [MOD m]) : m = 43",
+  "stmt_fixed": "(m x : ℤ) (h₀ : 10 ≤ m) (h₁ : m ≤ 99) (h₂ : 6 * x % m = 1) (h₃ : (x - 6 ^ 2) % m = 0) : m = 43",
+  "error_class": "quantifier",
+  "why": "The x in h₃ is outside the ∃ in h₂, so Lean auto-binds it as a new natural number. h₂ is then trivially true and h₃ holds for x = 36 and any m, so the statement claims every two-digit m is 43.",
+  "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_3_v2.lean; also refuted by faithcheck's automation.",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}

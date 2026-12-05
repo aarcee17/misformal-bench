@@ -1,0 +1,233 @@
+{
+ "date": "2026-12-05",
+ "lean": "v4.37.0-rc2 + Mathlib (live.lean-lang.org)",
+ "forks": [
+  "yangky11/miniF2F-lean4@5746b7d",
+  "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91",
+  "Goedel-LM/Goedel-Prover@d80349d",
+  "InternLM/InternLM-Math@eaead17",
+  "roozbeh-mohit/miniF2F_v2@905eca8",
+  "google-deepmind/miniF2F@f0a20e1"
+ ],
+ "fork_diff": {
+  "a": "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91",
+  "b": "google-deepmind/miniF2F@f0a20e1",
+  "textually_different": 279,
+  "same_after_elaboration": 184,
+  "equivalent": 1,
+  "a_stronger": 13,
+  "b_stronger": 2,
+  "different": 74,
+  "did_not_elaborate": 5
+ },
+ "defects": [
+  {
+   "problem": "mathd_algebra_275",
+   "defect": "vacuous",
+   "note": "x ^ (1 / 4): the exponent is 0 in ℕ",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "present",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "mathd_algebra_282",
+   "defect": "false",
+   "note": "8 ^ (1 / 3): the exponent is 0 in ℕ",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "present",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "amc12a_2020_p13",
+   "defect": "false",
+   "note": "1 / k exponents are 0 in ℕ",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "present",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "mathd_algebra_208",
+   "defect": "false",
+   "note": "1000000 ^ (1 / 3): the exponent is 0 in ℕ",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "absent",
+    "Goedel-LM/Goedel-Prover@d80349d": "absent",
+    "InternLM/InternLM-Math@eaead17": "absent",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "absent",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "aime_1984_p5",
+   "defect": "false",
+   "note": "a, b not required positive (a = -64, b = 8)",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "absent",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "aime_1988_p3",
+   "defect": "false",
+   "note": "x = 1 satisfies the hypotheses",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "absent",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778",
+   "defect": "false",
+   "note": "a negative r satisfies the hypothesis",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "absent",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "mathd_algebra_314",
+   "defect": "trivial",
+   "note": "1 / 4 = 0 in ℕ, the statement is 0 = 0",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "absent",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "mathd_algebra_437",
+   "defect": "vacuous",
+   "note": "inequalities reversed; v2's rewrite is false instead (n = -1)",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "present",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "present (different defect)",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "mathd_algebra_247",
+   "defect": "false",
+   "note": "shadowed binder (n)",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "absent",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "absent",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "induction_sum_odd",
+   "defect": "false",
+   "note": "+ 1 outside the sum; false at n = 0",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "absent",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "absent",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "mathd_numbertheory_35",
+   "defect": "vacuous",
+   "note": "hypothesis says every n divides 14",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "absent",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "present",
+    "Goedel-LM/Goedel-Prover@d80349d": "present",
+    "InternLM/InternLM-Math@eaead17": "present",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "absent",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "numbertheory_notequiv2i2jasqbsqdiv8",
+   "defect": "false",
+   "note": "v2 rewrite: false at a = b = 0",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "absent",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "absent",
+    "Goedel-LM/Goedel-Prover@d80349d": "absent",
+    "InternLM/InternLM-Math@eaead17": "absent",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "present",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "imo_1959_p1",
+   "defect": "false",
+   "note": "v2 rewrite: ℕ division, Irreducible 1",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "absent",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "absent",
+    "Goedel-LM/Goedel-Prover@d80349d": "absent",
+    "InternLM/InternLM-Math@eaead17": "absent",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "present",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "mathd_numbertheory_780",
+   "defect": "false",
+   "note": "v2 rewrite: x is not bound",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "absent",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "absent",
+    "Goedel-LM/Goedel-Prover@d80349d": "absent",
+    "InternLM/InternLM-Math@eaead17": "absent",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "present",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  },
+  {
+   "problem": "mathd_algebra_393",
+   "defect": "false",
+   "note": "v2 rewrite: f⁻¹ is the reciprocal",
+   "status": {
+    "yangky11/miniF2F-lean4@5746b7d": "absent",
+    "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba91": "absent",
+    "Goedel-LM/Goedel-Prover@d80349d": "absent",
+    "InternLM/InternLM-Math@eaead17": "absent",
+    "roozbeh-mohit/miniF2F_v2@905eca8": "present",
+    "google-deepmind/miniF2F@f0a20e1": "absent"
+   }
+  }
+ ]
+}

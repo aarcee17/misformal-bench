@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/deepseek-ai/DeepSeek-Prover-V1.5/blob/2c4ba9119eef74d0d611f494261b2c5bae98c69a/datasets/minif2f.jsonl",
+  "license": "MIT",
+  "english": "Show that for positive integer $n$, $\\sum_{k=0}^{n-1} (2k + 1) = n^2$.",
+  "stmt_wrong": "(n : ℕ) : (∑ k in Finset.range n, 2 * k) + 1 = n ^ 2",
+  "stmt_fixed": "(n : ℕ) : (∑ k ∈ Finset.range n, (2 * k + 1)) = n ^ 2",
+  "error_class": "other",
+  "why": "The `+ 1` is outside the sum: the statement says (∑ 2k) + 1 = n², which is false at n = 0. The root repository fixed this; the DeepSeek, Goedel and InternLM copies did not.",
+  "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P8); plausible finds n := 0.",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck fork audit)"
+}
