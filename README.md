@@ -172,7 +172,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: OWNER/misformal-bench@v0.1.0   # replace OWNER with this repo's owner
+      - uses: aarcee17/misformal-bench@v0.1.0
         with:
           paths: MyProblems/
 ```
