@@ -8,5 +8,6 @@
   "why": "The x in h₃ is outside the ∃ in h₂, so Lean auto-binds it as a new natural number. h₂ is then trivially true and h₃ holds for x = 36 and any m, so the statement claims every two-digit m is 43.",
   "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_3_v2.lean; also refuted by faithcheck's automation.",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "Millennium Research, roozbeh-mohit/miniF2F_v2 issue 2 (2026-07-19); corrected in FinParker/miniF2F_v2-fix (2026-09-30)"
 }

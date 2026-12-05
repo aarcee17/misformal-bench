@@ -8,5 +8,6 @@
   "why": "8^(1/3) is 8^0 = 1 because 1/3 is 0 in ℕ, so the sum is 1 + 9 + 64 + 4 = 78, and the statement (= 79) is false. Separately, the English asks for ∛(−8), not ∛8; both give f = 2, so the intended answer is the same.",
   "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_nat_fraction_exponents.lean (refuted_mathd_algebra_282).",
   "upstream": "https://github.com/yangky11/miniF2F-lean4/pull/34",
-  "found_by": "aarcee17 (faithcheck lean checks)"
+  "found_by": "aarcee17 (faithcheck lean checks)",
+  "prior_reports": "Millennium Research, roozbeh-mohit/miniF2F_v2 issue 2 (2026-07-19); corrected in FinParker/miniF2F_v2-fix (2026-09-30) (same statement in v2); fixed in google-deepmind/miniF2F"
 }

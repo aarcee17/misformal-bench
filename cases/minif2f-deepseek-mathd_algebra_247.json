@@ -8,5 +8,6 @@
   "why": "The second binder `(n)` shadows the integer n used in h₁, so `n = 3` constrains a different variable. With n = 2, s = 1, t = 1 the hypotheses hold and t ≠ 0. The root repository fixed this; the DeepSeek, Goedel and InternLM copies did not.",
   "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P7).",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "fixed in yangky11/miniF2F-lean4 (PR 24); the DeepSeek copy was not updated"
 }

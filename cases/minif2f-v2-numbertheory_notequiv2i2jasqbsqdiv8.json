@@ -8,5 +8,6 @@
   "why": "v2 moved a and b out as universally quantified variables and negated only the left side. The result says `not both even ↔ 8 ∣ a² + b²` for all a, b, which fails at a = b = 0.",
   "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_2_fixes_and_v2.lean; plausible finds a := 0, b := 0. The corrected statement is proved in the same file.",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "Millennium Research, roozbeh-mohit/miniF2F_v2 issue 2 (2026-07-19); corrected in FinParker/miniF2F_v2-fix (2026-09-30)"
 }

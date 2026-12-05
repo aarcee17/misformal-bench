@@ -148,19 +148,35 @@ InternLM/InternLM-Math `eaead17`, roozbeh-mohit/miniF2F_v2 `905eca8` (v2s
 and v2c), google-deepmind/miniF2F `f0a20e1`. The same table is in
 [`audits/minif2f_forks.json`](audits/minif2f_forks.json).
 
-**What is new here, and what is not.**
+**Credit: almost all of these were reported or fixed by others first.** What
+this repository adds is the Lean proofs in one place, the per-copy table, and
+fix pull requests to the two upstream repositories.
 
-- The last four rows, and the false `mathd_algebra_437`, were introduced by
-  miniF2F-v2's own rewrites. We found no earlier report of them.
-- DeepMind's fork already fixes the first twelve rows, and miniF2F-v2 fixes
-  several of them. Those fixes had not been sent to the root repository and
-  never reached the DeepSeek, Goedel or InternLM copies. Our fork diff found
-  them there, and we give Lean proofs and upstream pull requests.
-- Millennium Research reported `mathd_algebra_208` and `amc12a_2020_p13`
-  earlier, on the Hugging Face copy `cat-searcher/minif2f-lean4`.
-- An earlier version of this README said we had found no earlier report of
-  `mathd_algebra_275` and `mathd_algebra_282`. That was wrong: DeepMind's
-  fork had already fixed both.
+- miniF2F-v2 (all eight ✗ in that column): Millennium Research reported them
+  on 2026-07-19 in [miniF2F_v2 issue 2](https://github.com/roozbeh-mohit/miniF2F_v2/issues/2),
+  with 15 others, and noted that eight of their 23 were introduced by the v2
+  edit ([audit](https://github.com/ibrahimmian36/minif2f-v2-audit)).
+  [FinParker/miniF2F_v2-fix](https://github.com/FinParker/miniF2F_v2-fix)
+  has corrected statements for all of them.
+- `mathd_algebra_275`: pointed out on the Lean Zulip in May 2025.
+- `mathd_algebra_208`, `amc12a_2020_p13`: Millennium Research's audit of the
+  original miniF2F ([audit](https://github.com/ibrahimmian36/minif2f-audit)).
+- `aime_1984_p5`: rahul3613/miniF2F-lean4 issue 3 (MikeBoozer, 2026-07-12),
+  agenticsnz/unsorry issue 7199 and rpinho/lean-golf issue 51.
+  `aime_1988_p3`: agenticsnz/unsorry issue 7201 and rpinho/lean-golf issue 51.
+- `mathd_algebra_314`: fabio-rovai, DeepSeek-Prover-V1.5 issue 26 and
+  Kimina-Prover-Preview issue 11 (2026-09-13). Those issues also describe
+  how the circulating copies of miniF2F have diverged.
+- `mathd_algebra_247`, `induction_sum_odd`, `mathd_numbertheory_35`: fixed in
+  the root repository long ago (PR 24). Only the copies are stale.
+- google-deepmind/miniF2F fixes the first twelve rows, which is how the fork
+  diff located them.
+- We found no earlier public report of two things: that
+  `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778` is false, and that the
+  original `mathd_algebra_437` is vacuous. Both are fixed in DeepMind's fork,
+  so its authors knew.
+- Earlier versions of this README claimed more novelty than this. Those
+  claims were wrong.
 
 **Upstream.** Root repository: [PR #34](https://github.com/yangky11/miniF2F-lean4/pull/34)
 for the four exponent bugs, and a second pull request for the next five.
@@ -281,6 +297,16 @@ This repository builds on a lot of recent work on unfaithful formal statements:
 - FaithAlign, *Beyond Compilation* and FormalRx, among others, study faithfulness judges and
   error taxonomies.
 
+- **Millennium Research** audited every statement of the original miniF2F and of miniF2F-v2 against
+  its English and published 23 confirmed defects for each
+  ([minif2f-audit](https://github.com/ibrahimmian36/minif2f-audit),
+  [minif2f-v2-audit](https://github.com/ibrahimmian36/minif2f-v2-audit)). Most miniF2F defects
+  listed above are in their lists.
+- **ProofGate** (Yang, Satarla, Marripalapu, ICML 2026) is a Python audit pipeline for released
+  prover artifacts, with a negation-counterexample probe among its checks.
+- **BEq** (Liu et al., ICLR 2025) and BEq+ (Poiroux et al.) decide equivalence of two formal
+  statements by restricted proof search in both directions.
+
 What this repository adds:
 
 1. **Scale and breadth of natural errors.** 1,342 human-made fixes from four benchmark
@@ -291,9 +317,9 @@ What this repository adds:
 3. **Fixes sent upstream.** Every finding comes with a Lean proof and a pull request to the
    affected benchmark.
 4. **Fork diffs.** `faithcheck audit --against` compares two copies of a benchmark in Lean and
-   shows where one fork fixed a statement that another still carries. That is how most of the
-   miniF2F findings above were located, including five false statements introduced by
-   miniF2F-v2, which was presented as fully verified.
+   shows where one fork fixed a statement that another still carries. Comparing statements by
+   provable equivalence is an established idea (BEq); here it is applied between forks of one
+   benchmark.
 
 ## Contributing a misformalization
 

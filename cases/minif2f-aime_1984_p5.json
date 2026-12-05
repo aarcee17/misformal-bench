@@ -8,5 +8,6 @@
   "why": "Nothing says a and b are positive, and Real.logb only sees |a|. With a = -64, b = 8 both hypotheses hold and a * b = -512, so the statement is false.",
   "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P1). Also present in the DeepSeek-Prover-V1.5, Goedel-Prover and InternLM copies; fixed in miniF2F-v2 and google-deepmind/miniF2F.",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "rahul3613/miniF2F-lean4 issue 3 (MikeBoozer, 2026-07-12); agenticsnz/unsorry issue 7199 (2026-07-29); rpinho/lean-golf issue 51 (2026-11-28); fixed in miniF2F-v2 and google-deepmind/miniF2F"
 }

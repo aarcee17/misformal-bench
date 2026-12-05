@@ -8,5 +8,6 @@
   "why": "The inequalities are the wrong way round: x < n < y is impossible when x^3 = -45 and y^3 = -101, so the hypotheses are contradictory and the statement is vacuous.",
   "evidence": "Lean proof of False from the hypotheses in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P3); the corrected statement is proved in cases/evidence/minif2f_fork_audit_2_fixes_and_v2.lean. Also in the DeepSeek, Goedel and InternLM copies; fixed in google-deepmind/miniF2F.",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "no earlier public report of the vacuity found; fixed in google-deepmind/miniF2F"
 }

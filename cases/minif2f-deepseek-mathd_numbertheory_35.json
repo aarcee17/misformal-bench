@@ -8,5 +8,6 @@
   "why": "h₀ says every natural number divides √196 = 14, which is false, so the statement is vacuous. The root repository fixed this; the DeepSeek, Goedel and InternLM copies did not.",
   "evidence": "Lean proof of False from the hypothesis in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P9).",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "fixed in yangky11/miniF2F-lean4 (PR 24); the DeepSeek copy was not updated"
 }

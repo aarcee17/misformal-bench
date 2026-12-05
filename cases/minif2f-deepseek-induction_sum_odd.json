@@ -8,5 +8,6 @@
   "why": "The `+ 1` is outside the sum: the statement says (∑ 2k) + 1 = n², which is false at n = 0. The root repository fixed this; the DeepSeek, Goedel and InternLM copies did not.",
   "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P8); plausible finds n := 0.",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "fixed in yangky11/miniF2F-lean4 (PR 24); the DeepSeek copy was not updated"
 }

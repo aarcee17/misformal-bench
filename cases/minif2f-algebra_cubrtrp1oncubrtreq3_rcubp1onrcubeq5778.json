@@ -8,5 +8,6 @@
   "why": "For negative r, Real.rpow gives r^(1/3) = |r|^(1/3) * cos(π/3). So r = -(3 + √5)^3 satisfies the hypothesis, and then r^3 + 1/r^3 is negative. The statement is false without 0 < r.",
   "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P6), checked on the DeepSeek copy's text, which is the same statement up to notation. Fixed in miniF2F-v2 and google-deepmind/miniF2F.",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "no earlier public report found; fixed in miniF2F-v2 and google-deepmind/miniF2F"
 }

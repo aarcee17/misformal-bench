@@ -8,5 +8,6 @@
   "why": "At x = 1 both sides of h₁ are logb of 0, which Lean defines as 0, so the hypotheses hold while (logb 2 1)^2 = 0, not 27. The statement is false.",
   "evidence": "Lean proof of ¬statement in cases/evidence/minif2f_fork_audit_1_root_and_deepseek.lean (P2). Also in the DeepSeek, Goedel and InternLM copies; fixed in miniF2F-v2 and google-deepmind/miniF2F.",
   "upstream": "",
-  "found_by": "aarcee17 (faithcheck fork audit)"
+  "found_by": "aarcee17 (faithcheck fork audit)",
+  "prior_reports": "agenticsnz/unsorry issue 7201 (2026-07-29); rpinho/lean-golf issue 51 (2026-11-28); fixed in miniF2F-v2 and google-deepmind/miniF2F"
 }

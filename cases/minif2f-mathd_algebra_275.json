@@ -8,5 +8,6 @@
   "why": "1/4 is 0 in ℕ, so 11^(1/4) = 1 and the hypothesis says 1 = 1/5. The hypotheses are contradictory, so the statement is vacuously true.",
   "evidence": "Lean proof of False from the hypothesis in cases/evidence/minif2f_nat_fraction_exponents.lean (vacuous_mathd_algebra_275).",
   "upstream": "https://github.com/yangky11/miniF2F-lean4/pull/34",
-  "found_by": "aarcee17 (faithcheck lean checks)"
+  "found_by": "aarcee17 (faithcheck lean checks)",
+  "prior_reports": "Lean Zulip, May 2025; Millennium Research, roozbeh-mohit/miniF2F_v2 issue 2 (2026-07-19); corrected in FinParker/miniF2F_v2-fix (2026-09-30) (same statement in v2); fixed in google-deepmind/miniF2F"
 }
