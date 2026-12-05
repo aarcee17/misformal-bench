@@ -7,6 +7,6 @@
   "error_class": "too_strong",
   "why": "Every exponent 1/c, 1/b, 1/a, 1/36 is 0 in ℕ, so h₂ reads 1 = 1 and constrains nothing; b = 4 is a counterexample.",
   "evidence": "Lean proof of ¬statement (a = 2, b = 4, c = 2, n = 2) in cases/evidence/minif2f_nat_fraction_exponents.lean (refuted_amc12a_2020_p13).",
-  "upstream": "",
+  "upstream": "https://github.com/yangky11/miniF2F-lean4/pull/34",
   "found_by": "aarcee17 (faithcheck lean checks)"
 }

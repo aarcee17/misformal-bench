@@ -115,20 +115,25 @@ already been cleaned by hand.
 
 ### Bugs found so far
 
-Four live misformalizations in miniF2F-lean4 (commit `5746b7d`), each with a
-Lean proof that the statement is false or vacuous. The evidence is in
-[`cases/evidence/`](cases/evidence/minif2f_nat_fraction_exponents.lean), and
-the cases are in `cases/`:
+Four misformalizations in miniF2F-lean4 (commit `5746b7d`), each with a Lean
+proof that the statement is false or vacuous. The evidence is in
+[`cases/evidence/`](cases/evidence/minif2f_nat_fraction_exponents.lean). All
+four come from a literal fraction used as an exponent: `x ^ (1 / k)`
+elaborates in ℕ, so `1 / k = 0` and the power is 1.
 
-| problem | what goes wrong | status |
-|---|---|---|
-| `mathd_algebra_208` | `1000000^(1/3)` is `1000000^0 = 1` | false |
-| `mathd_algebra_275` | `11^(1/4) = 1`, so the hypothesis says `1 = 1/5` | vacuous |
-| `amc12a_2020_p13` | all four `1/k` exponents are 0, so `h₂` says nothing | false |
-| `mathd_algebra_282` | `8^(1/3) = 1`, so the sum is 78, not 79 | false |
+| problem | as written | miniF2F-lean4 | miniF2F-v2 (v2s and v2c) |
+|---|---|---|---|
+| `mathd_algebra_208` | false | fix: [PR #34](https://github.com/yangky11/miniF2F-lean4/pull/34) | already fixed |
+| `mathd_algebra_275` | vacuous | fix: PR #34 | **still vacuous**, fix proposed |
+| `amc12a_2020_p13` | false | fix: PR #34 | **still false**, fix proposed |
+| `mathd_algebra_282` | false | fix: PR #34 | **still false**, fix proposed |
 
 The Lean vacuity check found `mathd_algebra_275`. The static lint written
-from it then found the other three.
+from it, `nat_fraction_exponent`, then found the other three. Prior
+reports: `mathd_algebra_208` and `amc12a_2020_p13` appear in a list of 23
+defects that Millennium Research posted on the Hugging Face copy
+`cat-searcher/minif2f-lean4` (2026). We found no earlier report of 275 or
+282, or of any of them surviving into miniF2F-v2.
 
 ### Lean-backed checks (experimental)
 
@@ -178,6 +183,34 @@ jobs:
 ```
 
 The Action annotates the changed lines of a PR. It fails the job only if you set `strict: true`.
+
+## Related work, and what is different here
+
+This repository builds on a lot of recent work on unfaithful formal statements:
+
+- **ATP Checkers** ([github.com/Shashi456/atp-checkers](https://github.com/Shashi456/atp-checkers)) and
+  *Faults in Our Formal Benchmarking* (Ammanamanchi, Bhat, Biderman, 2026) build a Lean 4
+  static analyser with 13 checkers, including counterexample search, vacuous hypotheses and
+  exponent truncation, and audit five benchmarks. It is the closest tool to faithcheck.
+- *miniF2F-Lean Revisited* (Ospanov, Farnia, Yousefzadeh, NeurIPS 2025) releases the
+  corrected miniF2F-v2.
+- *Ground False* (ProofNet-Verified), *ProofNet#* and *ProofNetVerif* (Poiroux et al.) audit
+  and correct ProofNet.
+- *The Errors Reviewers Catch* (NeurIPS 2026) recovers 74 natural statement-level errors from
+  the review history of a Lean library of open problems.
+- FaithAlign, *Beyond Compilation* and FormalRx, among others, study faithfulness judges and
+  error taxonomies.
+
+What this repository adds:
+
+1. **Scale and breadth of natural errors.** 1,342 human-made fixes from four benchmark
+   repositories' full git histories, with provenance for every row, a time-split held-out
+   set, and a scorer that measures any checker on wrong-versus-fixed pairs.
+2. **A checker you can run anywhere.** The static lints need only Python, so they run in CI
+   on any Lean repository through the GitHub Action. The Lean-backed checks are optional.
+3. **Fixes sent upstream.** Every finding comes with a Lean proof and a pull request to the
+   affected benchmark. That includes bugs that survived into miniF2F-v2, which was
+   presented as fully verified.
 
 ## Contributing a misformalization
 
