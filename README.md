@@ -132,7 +132,7 @@ The Lean vacuity check found `mathd_algebra_275`. The static lint written
 from it, `nat_fraction_exponent`, then found the other three. Prior
 reports: `mathd_algebra_208` and `amc12a_2020_p13` appear in a list of 23
 defects that Millennium Research posted on the Hugging Face copy
-`cat-searcher/minif2f-lean4` (2026). We found no earlier report of 275 or
+`cat-searcher/minif2f-lean4`. We found no earlier report of 275 or
 282, or of any of them surviving into miniF2F-v2.
 
 ### Lean-backed checks (experimental)
