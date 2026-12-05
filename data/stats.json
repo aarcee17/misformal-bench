@@ -1,0 +1,36 @@
+{
+  "cutoff": "2026-07-01",
+  "public": {
+    "rows": 1342,
+    "statement_fixes": 1206,
+    "definition_fixes": 136,
+    "core_statement_fixes": 603,
+    "by_source": {
+      "formal-conjectures": 567,
+      "putnambench": 717,
+      "compfiles": 38,
+      "minif2f-lean4": 20
+    },
+    "commits": 445,
+    "date_range": [
+      "2023-10-18",
+      "2026-06-29"
+    ]
+  },
+  "private_test": {
+    "rows": 520,
+    "statement_fixes": 440,
+    "definition_fixes": 80,
+    "core_statement_fixes": 370,
+    "by_source": {
+      "formal-conjectures": 506,
+      "putnambench": 1,
+      "compfiles": 13
+    },
+    "commits": 334,
+    "date_range": [
+      "2026-07-06",
+      "2026-12-01"
+    ]
+  }
+}

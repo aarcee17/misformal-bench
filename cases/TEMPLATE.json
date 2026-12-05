@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/OWNER/REPO/blob/COMMIT/path/File.lean#L10-L14",
+  "license": "Apache-2.0",
+  "english": "Show that for every positive integer n, n^2 + n is even.",
+  "stmt_wrong": "(n : ℕ) : Even (n ^ 2 - n)",
+  "stmt_fixed": "(n : ℕ) (hn : 0 < n) : Even (n ^ 2 + n)",
+  "error_class": "other",
+  "why": "The Lean says n^2 - n (truncated subtraction) instead of n^2 + n, and drops the positivity of n.",
+  "evidence": "Both versions happen to be true, but they are different statements: for n = 1 the wrong one is about 0, the English is about 2.",
+  "upstream": "",
+  "found_by": "your-github-handle"
+}

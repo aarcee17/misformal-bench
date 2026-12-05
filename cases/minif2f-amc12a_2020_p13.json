@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/yangky11/miniF2F-lean4/blob/5746b7d6c47855ce1294bed87329618ff7f1bc31/MiniF2F/Valid/amc12a_2020_p13.lean",
+  "license": "MIT",
+  "english": "There are integers a, b and c, each greater than 1, such that the a-th root of (N times the b-th root of (N times the c-th root of N)) equals the 36th root of N^25 for all N ≠ 1. What is b? (answer: 3)",
+  "stmt_wrong": "(a b c : ℕ) (n : NNReal) (h₀ : n ≠ 1) (h₁ : 1 < a ∧ 1 < b ∧ 1 < c) (h₂ : (n * (n * n ^ (1 / c)) ^ (1 / b)) ^ (1 / a) = (n ^ 25) ^ (1 / 36)) : b = 3",
+  "stmt_fixed": "(a b c : ℕ) (n : NNReal) (h₀ : n ≠ 1) (h₁ : 1 < a ∧ 1 < b ∧ 1 < c) (h₂ : (n * (n * n ^ ((1 : ℝ) / c)) ^ ((1 : ℝ) / b)) ^ ((1 : ℝ) / a) = (n ^ 25) ^ ((1 : ℝ) / 36)) : b = 3",
+  "error_class": "too_strong",
+  "why": "Every exponent 1/c, 1/b, 1/a, 1/36 is 0 in ℕ, so h₂ reads 1 = 1 and constrains nothing; b = 4 is a counterexample.",
+  "evidence": "Lean proof of ¬statement (a = 2, b = 4, c = 2, n = 2) in cases/evidence/minif2f_nat_fraction_exponents.lean (refuted_amc12a_2020_p13).",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck lean checks)"
+}

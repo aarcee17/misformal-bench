@@ -1,0 +1,12 @@
+{
+  "source_url": "https://github.com/yangky11/miniF2F-lean4/blob/5746b7d6c47855ce1294bed87329618ff7f1bc31/MiniF2F/Test/mathd_algebra_275.lean",
+  "license": "MIT",
+  "english": "If (∜11)^(3x−3) = 1/5, what is the value of (∜11)^(6x+2)? Express your answer as a fraction.",
+  "stmt_wrong": "(x : ℝ) (h : ((11:ℝ)^(1 / 4))^(3 * x - 3) = 1 / 5) : ((11:ℝ)^(1 / 4))^(6 * x + 2) = 121 / 25",
+  "stmt_fixed": "(x : ℝ) (h : ((11:ℝ) ^ ((1 : ℝ) / 4))^(3 * x - 3) = 1 / 5) : ((11:ℝ) ^ ((1 : ℝ) / 4))^(6 * x + 2) = 121 / 25",
+  "error_class": "too_weak",
+  "why": "1/4 is 0 in ℕ, so 11^(1/4) = 1 and the hypothesis says 1 = 1/5. The hypotheses are contradictory, so the statement is vacuously true.",
+  "evidence": "Lean proof of False from the hypothesis in cases/evidence/minif2f_nat_fraction_exponents.lean (vacuous_mathd_algebra_275).",
+  "upstream": "",
+  "found_by": "aarcee17 (faithcheck lean checks)"
+}

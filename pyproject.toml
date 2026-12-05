@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faithcheck"
+version = "0.1.0"
+description = "Flag Lean 4 theorem statements that may not say what their English says"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "misformal-bench contributors" }]
+keywords = ["lean", "lean4", "formal verification", "autoformalization", "mathlib", "benchmark"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+faithcheck = "faithcheck.cli:main"
+
+[tool.setuptools]
+packages = ["faithcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

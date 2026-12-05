@@ -1,0 +1,39 @@
+name: faithcheck
+description: Flag Lean 4 theorem statements that may not say what their English says
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  paths:
+    description: Space-separated Lean files or directories to check
+    required: false
+    default: "."
+  info:
+    description: Also report info-level smells (truncated subtraction, floor division, ...)
+    required: false
+    default: "false"
+  strict:
+    description: Fail the job if there is any warning
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install faithcheck
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Run faithcheck
+      shell: bash
+      env:
+        FC_PATHS: ${{ inputs.paths }}
+        FC_INFO: ${{ inputs.info }}
+        FC_STRICT: ${{ inputs.strict }}
+      run: |
+        args=(lint --format github)
+        [ "$FC_INFO" = "true" ] && args+=(--info)
+        [ "$FC_STRICT" = "true" ] && args+=(--strict)
+        # shellcheck disable=SC2086
+        faithcheck "${args[@]}" $FC_PATHS

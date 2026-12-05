@@ -1,0 +1,35 @@
+name: Report a misformalization
+description: A Lean statement that does not say what its English says
+labels: ["case"]
+body:
+  - type: input
+    id: source_url
+    attributes:
+      label: Permalink to the Lean statement
+      description: GitHub permalink at a fixed commit
+    validations:
+      required: true
+  - type: textarea
+    id: english
+    attributes:
+      label: English statement
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Lean statement as found
+      render: lean
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What is wrong, and a concrete instance where they disagree
+    validations:
+      required: true
+  - type: textarea
+    id: fixed
+    attributes:
+      label: Suggested fix (optional)
+      render: lean

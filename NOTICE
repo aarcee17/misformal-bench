@@ -1,0 +1,17 @@
+misformal-bench and faithcheck
+Code: Apache License 2.0 (see LICENSE).
+
+The dataset in data/ is derived from the public git histories of the
+following projects. Each row keeps the source repository, commit hash and
+file path so it can be traced back. Lean statements in each row remain under
+the license of the project they came from:
+
+- google-deepmind/formal-conjectures   Apache License 2.0
+- trishullab/PutnamBench (lean4/)      Apache License 2.0
+- dwrensha/compfiles                   Apache License 2.0
+- yangky11/miniF2F-lean4               MIT License, Copyright (c) Meta Platforms, Inc. and affiliates.
+
+PutnamBench's English (informal) problem statements are published by
+PutnamBench with permission from the Mathematical Association of America.
+They are NOT redistributed here: the `english` field of PutnamBench rows is
+empty, and scripts/fill_english.py fills it from your own PutnamBench clone.
