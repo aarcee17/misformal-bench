@@ -172,7 +172,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aarcee17/misformal-bench@v0.1.0
+      - uses: aarcee17/misformal-bench@v0.1.1
         with:
           paths: MyProblems/
 ```
